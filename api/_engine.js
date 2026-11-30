@@ -78,6 +78,7 @@ async function handle(b) {
 async function sendPings(eps) {
   const c = C(); if (!c.secret || !eps || !eps.length) return;
   const dead = await USL.Push.ping(c.secret, c.devEmail, eps, fetchImpl).catch(() => []);
+  if (USL.Push.last.length) await exclusive(() => transact(async S => S._pushLog(USL.Push.last))).catch(() => { });
   if (dead.length) await exclusive(() => transact(async S => S._pushDrop(dead))).catch(() => { });
 }
 async function pushPending(endpoint) { const r = await exclusive(() => transact(async S => S._pushPending(String(endpoint)))); return r.out; }
