@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin.html
+Disallow: /teacher.html
+Sitemap: https://emisacademy.site/sitemap.xml
