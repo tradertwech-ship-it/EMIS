@@ -9,7 +9,7 @@ self.addEventListener('push', e => e.waitUntil((async () => {
     if (sub) { const r = await fetch('/api/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'pending', endpoint: sub.endpoint }) }); const j = await r.json(); items = (j && j.items) || []; }
   } catch (err) { }
   if (!items.length) items = [{ title: 'EMIS ONLINE ACADEMY', body: 'You have a new notification.', url: 'dashboard.html' }];
-  for (const it of items.slice(0, 6)) await self.registration.showNotification(it.title || 'EMIS ONLINE ACADEMY', { body: it.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: 'emis-' + (it.url || ''), renotify: true, data: { url: it.url || 'dashboard.html' } });
+  for (const it of items.slice(0, 6)) await self.registration.showNotification(it.title || 'EMIS ONLINE ACADEMY', { body: it.body || '', icon: 'icon-192.png', badge: 'badge-96.png', tag: 'emis-' + (it.url || ''), renotify: true, data: { url: it.url || 'dashboard.html' } });
 })()));
 self.addEventListener('notificationclick', e => {
   e.notification.close(); const url = new URL((e.notification.data && e.notification.data.url) || 'dashboard.html', self.location.origin).href;

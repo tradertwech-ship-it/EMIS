@@ -1,15 +1,25 @@
 {
+  "id": "index.html",
   "name": "EMIS ONLINE ACADEMY",
   "short_name": "EMIS Academy",
   "description": "Notes, papers, live lessons and an AI tutor for S3 to S6.",
-  "start_url": "index.html",
+  "start_url": "index.html?source=app",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "categories": ["education"],
+  "lang": "en",
+  "background_color": "#2b1b63",
   "theme_color": "#2b1b63",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Library", "url": "library.html", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Discuss", "url": "discuss.html", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Exam centre", "url": "papers.html", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
   ]
 }
